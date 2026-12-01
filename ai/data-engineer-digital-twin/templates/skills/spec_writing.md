@@ -7,7 +7,7 @@
 | Requestor / consumer | |
 | Business question | |
 | Grain | |
-| Sources (verified with da_de_twin) | |
+| Sources (verified with da_fin_twin) | |
 | Target table / measure | |
 | Business rules / definitions | |
 | Refresh & SLA | |

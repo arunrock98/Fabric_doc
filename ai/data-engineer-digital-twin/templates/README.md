@@ -1,6 +1,6 @@
 # Digital twin templates
 
-Ready-to-upload files for the [Data Engineer Digital Twin](../README.md). Replace every `<…>` placeholder, keep the files short and numbered, and version them in Git.
+Ready-to-upload files for the [Data Engineer Digital Twin on Microsoft Fabric](../README.md). Replace every `<…>` placeholder, keep the files short and numbered, and version them in Git.
 
 | File | Upload to Copilot Studio as |
 |---|---|
