@@ -6,6 +6,7 @@ Everything below is generic and employer-neutral.
 
 **See also:**
 - [`claude/`](claude/README.md) — enabling Anthropic Claude in Fabric via Azure AI Foundry, AWS Bedrock, or Anthropic API direct.
+- [`data-engineer-digital-twin/`](data-engineer-digital-twin/README.md) — a Copilot Studio digital twin of a senior data engineer for a finance data platform on Fabric: Teams health checks, controller request → spec → SQL, DEV-only builds, job-failure triage with runbooks; upload-ready templates.
 - [`document-understanding/`](document-understanding/README.md) — multimodal LLMs turning confirmations, invoices and delivery notes into process data (Fabric-native, no Celonis dependency).
 
 ---
