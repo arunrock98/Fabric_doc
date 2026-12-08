@@ -1,6 +1,6 @@
 # Databricks Questions — Data Engineering Practice Q&A
 
-Practice questions with answers and short explanations, collected while preparing for Databricks Data Engineering assessments (Lakeflow Connect, Lakeflow Jobs, Lakeflow Spark Declarative Pipelines, DevOps).
+Practice questions with answers and short explanations, collected while preparing for Databricks Data Engineering assessments (Lakeflow Connect, Lakeflow Jobs, Lakeflow Spark Declarative Pipelines, DevOps, Declarative Automation Bundles).
 
 Correct answers are marked **bold** with ✅.
 
@@ -10,8 +10,9 @@ Correct answers are marked **bold** with ✅.
 | 02 | [Deploy Workloads with Lakeflow Jobs](02-lakeflow-jobs.md) | 20 |
 | 03 | [Build Data Pipelines with Lakeflow Spark Declarative Pipelines](03-spark-declarative-pipelines.md) | 20 |
 | 04 | [DevOps Essentials for Data Engineering](04-devops-testing.md) | 22 |
+| 05 | [CI/CD with Declarative Automation Bundles](05-declarative-automation-bundles.md) | 18 |
 
-**Total: 82 questions** · Last updated: 2026-12-08
+**Total: 100 questions** · Last updated: 2026-12-08
 
 ## Quick reference
 
@@ -34,6 +35,13 @@ Correct answers are marked **bold** with ✅.
 | Jobs as code | SDK or bundles → Git, PR review, identical deploys per environment |
 | Bundle variables | Declare at top-level `variables`; targets only override |
 | Source-linked deployment | Workspace deploys to dev reference source files; `.bundle/.../files` stays empty |
+| Bundle CLI | `init` (template) · `validate` (check only) · `deploy -t <target>` · `run` · `destroy` (deletes deployed resources) |
+| Development mode | `[dev <user>]` prefix + dev tag, paused schedules, concurrent runs |
+| Production mode | Git branch check, no `--compute-id` override, service principal recommended |
+| Variable types | `type: complex` for maps/lists; `lookup:` resolves names to IDs |
+| Variable precedence | `--var` → `BUNDLE_VAR_*` → override file → target → default |
+| Continuous deployment | Auto-release to prod with no manual gate (delivery keeps a gate) |
+| Testing pyramid | Unit (functions) → Integration (components) → System (end-to-end) |
 | Unit vs integration tests | Isolated synthetic data vs components together on realistic data |
 
 > More questions will be added as I continue preparing.
