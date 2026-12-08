@@ -133,3 +133,27 @@ Modular code, unit vs integration tests, pytest, `assertDataFrameEqual`, Git fol
 - Temporary scratch space
 
 **Why:** Typical bundle layout: `src/` (code), `tests/` (pytest), `resources/` + `databricks.yml` (config).
+
+### Q21. `target_catalog` is defined only inside each target in `databricks.yml` (no top-level declaration) and validation fails. Which rule was violated?
+```yaml
+variables:
+  user_name:
+    default: labuser99
+  catalog_dev:
+    default: ${var.user_name}_1_dev
+  catalog_prod:
+    default: ${var.user_name}_3_prod
+targets:
+  development:
+    variables:
+      target_catalog: ${var.catalog_dev}
+  production:
+    variables:
+      target_catalog: ${var.catalog_prod}
+```
+- Variables can only be referenced inside the resources mapping, never inside targets
+- Nested variable references such as `${var.user_name}` are not allowed in defaults
+- Target-level variables must be written in JSON, not YAML
+- **A variable must have a default defined in the top-level variables mapping for a per-target override to work** ✅
+
+**Why:** Bundle variables must be declared in the top-level `variables` mapping; targets can only override declared variables, not create new ones. Fix: add `target_catalog: { default: ${var.catalog_dev} }` at the top level.

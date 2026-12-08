@@ -9,9 +9,9 @@ Correct answers are marked **bold** with ✅.
 | 01 | [Data Ingestion with Lakeflow Connect](01-data-ingestion.md) | 20 |
 | 02 | [Deploy Workloads with Lakeflow Jobs](02-lakeflow-jobs.md) | 20 |
 | 03 | [Build Data Pipelines with Lakeflow Spark Declarative Pipelines](03-spark-declarative-pipelines.md) | 20 |
-| 04 | [DevOps Essentials for Data Engineering](04-devops-testing.md) | 20 |
+| 04 | [DevOps Essentials for Data Engineering](04-devops-testing.md) | 21 |
 
-**Total: 80 questions** · Last updated: 2026-12-08
+**Total: 81 questions** · Last updated: 2026-12-08
 
 ## Quick reference
 
@@ -32,6 +32,7 @@ Correct answers are marked **bold** with ✅.
 | For Each / If-else | Looping / branching control flow |
 | Job cluster vs serverless | Job cluster: per-run, auto-terminates, slower start |
 | Jobs as code | SDK or bundles → Git, PR review, identical deploys per environment |
+| Bundle variables | Declare at top-level `variables`; targets only override
 | Unit vs integration tests | Isolated synthetic data vs components together on realistic data |
 
 > More questions will be added as I continue preparing.
