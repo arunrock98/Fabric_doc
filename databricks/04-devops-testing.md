@@ -157,3 +157,11 @@ targets:
 - **A variable must have a default defined in the top-level variables mapping for a per-target override to work** ✅
 
 **Why:** Bundle variables must be declared in the top-level `variables` mapping; targets can only override declared variables, not create new ones. Fix: add `target_catalog: { default: ${var.catalog_dev} }` at the top level.
+
+### Q22. A bundle is deployed from within the Databricks workspace to the development target. The deploy succeeds and the job runs, but `.bundle/<bundle_name>/development/files` is empty. Why?
+- The deployment failed silently and no files were actually deployed
+- Development mode always deletes deployed files immediately after the run completes
+- The bundle was missing a resources mapping, so nothing was included
+- **Deploying from within the workspace used a source-linked deployment that references existing workspace files instead of copying them** ✅
+
+**Why:** Workspace deployments to a development target are source-linked by default, so resources point to the original workspace source files instead of uploaded copies. Disable with `presets: source_linked_deployment: false`.
