@@ -1,6 +1,6 @@
 # Databricks Questions — Data Engineering Practice Q&A
 
-Practice questions with answers and short explanations, collected while preparing for Databricks Data Engineering assessments (Lakeflow Connect, Lakeflow Jobs, Lakeflow Spark Declarative Pipelines, DevOps, Declarative Automation Bundles, Data Privacy & Compliance).
+Practice questions with answers and short explanations, collected while preparing for Databricks Data Engineering assessments (Lakeflow Connect, Lakeflow Jobs, Lakeflow Spark Declarative Pipelines, DevOps, Declarative Automation Bundles, Data Privacy & Compliance, Advanced SDP).
 
 Correct answers are marked **bold** with ✅.
 
@@ -12,8 +12,9 @@ Correct answers are marked **bold** with ✅.
 | 04 | [DevOps Essentials for Data Engineering](04-devops-testing.md) | 22 |
 | 05 | [CI/CD with Declarative Automation Bundles](05-declarative-automation-bundles.md) | 18 |
 | 06 | [Data Privacy & Compliance](06-data-privacy-compliance.md) | 20 |
+| 07 | [Advanced Techniques with Spark Declarative Pipelines](07-advanced-spark-declarative-pipelines.md) | 20 |
 
-**Total: 120 questions** · Last updated: 2026-12-09
+**Total: 140 questions** · Last updated: 2026-12-09
 
 ## Quick reference
 
@@ -50,6 +51,13 @@ Correct answers are marked **bold** with ✅.
 | ABAC | Governed tags only; policy `TO/EXCEPT` decides who; mask UDF just transforms; schema policies cover new tables |
 | Dynamic view vs column mask | Base-table grant bypasses a view; masks/ABAC apply on every path |
 | HIPAA | Regulation, not certification — BAA + compliance security profile + your own controls |
+| SCD Type 2 (AUTO CDC) | `SEQUENCE BY` orders events; `__START_AT`/`__END_AT` validity; current rows = `__END_AT IS NULL` |
+| DROP ROW vs FAIL UPDATE vs WARN | Drop failing rows / roll back whole update / keep and log |
+| Quarantine pattern | WARN-only tracking table + `NOT(all rules) AS is_quarantined` → valid & quarantined views |
+| Multi-flow ingestion | Several `CREATE FLOW ... INSERT INTO target BY NAME`; expectations go on the target table |
+| Multiplex fan-out | One Bronze (VARIANT payload) → filtered domain Silver tables |
+| `pipelines.reset.allowed = false` | Protects a table from full refresh |
+| Iceberg reads | Not settable on pipeline-managed tables → use a sink / regular Delta table with UniForm |
 | Unit vs integration tests | Isolated synthetic data vs components together on realistic data |
 
 > More questions will be added as I continue preparing.
