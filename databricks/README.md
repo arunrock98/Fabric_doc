@@ -1,6 +1,6 @@
 # Databricks Questions — Data Engineering Practice Q&A
 
-Practice questions with answers and short explanations, collected while preparing for Databricks Data Engineering assessments (Lakeflow Connect, Lakeflow Jobs, Lakeflow Spark Declarative Pipelines, DevOps, Declarative Automation Bundles, Data Privacy & Compliance, Advanced SDP).
+Practice questions with answers and short explanations, collected while preparing for Databricks Data Engineering assessments (Lakeflow Connect, Lakeflow Jobs, Lakeflow Spark Declarative Pipelines, DevOps, Declarative Automation Bundles, Data Privacy & Compliance, Advanced SDP, Performance & Cost).
 
 Correct answers are marked **bold** with ✅.
 
@@ -13,8 +13,9 @@ Correct answers are marked **bold** with ✅.
 | 05 | [CI/CD with Declarative Automation Bundles](05-declarative-automation-bundles.md) | 18 |
 | 06 | [Data Privacy & Compliance](06-data-privacy-compliance.md) | 20 |
 | 07 | [Advanced Techniques with Spark Declarative Pipelines](07-advanced-spark-declarative-pipelines.md) | 20 |
+| 08 | [Performance & Cost Optimization](08-performance-cost-optimization.md) | 20 |
 
-**Total: 140 questions** · Last updated: 2026-12-09
+**Total: 160 questions** · Last updated: 2026-12-09
 
 ## Quick reference
 
@@ -58,6 +59,15 @@ Correct answers are marked **bold** with ✅.
 | Multiplex fan-out | One Bronze (VARIANT payload) → filtered domain Silver tables |
 | `pipelines.reset.allowed = false` | Protects a table from full refresh |
 | Iceberg reads | Not settable on pipeline-managed tables → use a sink / regular Delta table with UniForm |
+| Photon coverage | Python UDFs fall back; prefer built-ins, then Arrow/pandas UDFs |
+| Query Profile | Start with the operator holding most aggregated task time; compare task time, not one wall-clock |
+| Joins & skew | Broadcast small sides; AQE + filter nulls before hints/salting/bigger compute |
+| Data skipping | Don't wrap filter columns in functions; use ranges on raw columns |
+| Liquid clustering | Not with partitioning; `CLUSTER BY AUTO` needs managed table + Predictive Optimization (async) |
+| Serverless | Spark Connect only (no RDD/sparkContext); `cache()` no-op; standard mode for jobs/pipelines only |
+| Result cache | `from_result_cache = true` in query history; no Query Profile |
+| Cost | `usage_quantity` (DBU) × `list_prices.pricing.default` joined on sku_name + cloud; usage policies tag only future serverless usage |
+| Arrays | Higher-order functions (`aggregate`, `transform`) instead of explode + collect_list |
 | Unit vs integration tests | Isolated synthetic data vs components together on realistic data |
 
 > More questions will be added as I continue preparing.
