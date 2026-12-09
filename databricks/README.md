@@ -1,6 +1,6 @@
 # Databricks Questions — Data Engineering Practice Q&A
 
-Practice questions with answers and short explanations, collected while preparing for Databricks Data Engineering assessments (Lakeflow Connect, Lakeflow Jobs, Lakeflow Spark Declarative Pipelines, DevOps, Declarative Automation Bundles).
+Practice questions with answers and short explanations, collected while preparing for Databricks Data Engineering assessments (Lakeflow Connect, Lakeflow Jobs, Lakeflow Spark Declarative Pipelines, DevOps, Declarative Automation Bundles, Data Privacy & Compliance).
 
 Correct answers are marked **bold** with ✅.
 
@@ -11,8 +11,9 @@ Correct answers are marked **bold** with ✅.
 | 03 | [Build Data Pipelines with Lakeflow Spark Declarative Pipelines](03-spark-declarative-pipelines.md) | 20 |
 | 04 | [DevOps Essentials for Data Engineering](04-devops-testing.md) | 22 |
 | 05 | [CI/CD with Declarative Automation Bundles](05-declarative-automation-bundles.md) | 18 |
+| 06 | [Data Privacy & Compliance](06-data-privacy-compliance.md) | 20 |
 
-**Total: 100 questions** · Last updated: 2026-12-08
+**Total: 120 questions** · Last updated: 2026-12-09
 
 ## Quick reference
 
@@ -42,6 +43,13 @@ Correct answers are marked **bold** with ✅.
 | Variable precedence | `--var` → `BUNDLE_VAR_*` → override file → target → default |
 | Continuous deployment | Auto-release to prod with no manual gate (delivery keeps a gate) |
 | Testing pyramid | Unit (functions) → Integration (components) → System (end-to-end) |
+| Pseudonymized ≠ anonymized | Salted hash + quasi-identifiers (birth date, postcode) = still personal data |
+| Hash vs encrypt vs tokenize | Salted sha2 = deterministic join key; AES-GCM = random IV, not joinable; token vault = governed re-identification |
+| Erasure with deletion vectors | DELETE hides rows → `REORG ... APPLY (PURGE)` → `VACUUM` after 7-day retention |
+| Data Classification | Background scans, HIGH/LOW confidence, exclude false positives in review panel, custom classifiers |
+| ABAC | Governed tags only; policy `TO/EXCEPT` decides who; mask UDF just transforms; schema policies cover new tables |
+| Dynamic view vs column mask | Base-table grant bypasses a view; masks/ABAC apply on every path |
+| HIPAA | Regulation, not certification — BAA + compliance security profile + your own controls |
 | Unit vs integration tests | Isolated synthetic data vs components together on realistic data |
 
 > More questions will be added as I continue preparing.
