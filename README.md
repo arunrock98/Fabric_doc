@@ -1,8 +1,8 @@
 # Fabric_doc — Arunraj Selvaraj
 
-**Senior Data Engineer · Microsoft Fabric · Azure Synapse · SAP → OneLake**
+**Senior Data Platform Engineer · Microsoft Fabric · Azure Synapse · SAP → OneLake**
 
-Portfolio and working notes for building enterprise data platforms on Microsoft Fabric. Based in Mannheim, DE — open to Germany and US roles.
+Portfolio and working notes for building enterprise data platforms on Microsoft Fabric. Based in Mannheim, DE.
 
 ---
 
@@ -13,9 +13,9 @@ Portfolio and working notes for building enterprise data platforms on Microsoft 
 
 ## About
 
-10+ years in data, 4+ years hands-on with Microsoft Fabric and Azure Synapse. Currently Senior Data Engineer at ABB AG (Mannheim), building the R&D unified OneLake program and event-driven Fabric workloads on top of SAP S/4HANA. Deep SAP FI-CO / CO-PA / CFIN background — I bridge the finance-domain-to-lakehouse gap that most Fabric projects underestimate.
+10+ years in data, 4+ years hands-on with Microsoft Fabric and Azure Synapse. Currently Senior Data Platform Engineer at ABB AG (Mannheim), building the R&D unified OneLake program and event-driven Fabric workloads on top of SAP S/4HANA. Deep SAP FI-CO / CO-PA / CFIN background — I bridge the finance-domain-to-lakehouse gap that most Fabric projects underestimate.
 
-- 🇩🇪 Germany permanent resident · 🇺🇸 US Green Card (EAD)
+- 🇩🇪 Germany permanent resident
 - Languages: English (native), German (B1)
 
 ## Microsoft Fabric — what I build
@@ -40,24 +40,21 @@ Portfolio and working notes for building enterprise data platforms on Microsoft 
 
 This is a living reference — patterns and code snippets I use often on Fabric projects.
 
-- `notebooks/` — Spark/PySpark patterns (medallion transforms, incremental merges, deduplication, SCD Type 2)
-- `pipelines/` — Data Factory pipeline JSON exports and orchestration patterns
-- `warehouse/` — T-SQL patterns for Fabric Warehouse (windowed loads, PK enforcement workarounds)
-- `semantic-models/` — DAX measures, Direct Lake vs Import trade-offs, RLS patterns
-- `eventstream/` — Eventstream + Eventhouse + Data Activator wiring examples
-- `governance/` — Domain / workspace / capacity layout templates
-- `sap-to-fabric/` — SAP CDC → OneLake ingestion notes, common pitfalls
-- `AI Use Cases/` — end-to-end blueprints (credit-block release agent; real-time sensor analytics & hybrid search on Tiger Cloud)
-- `dp-600-700/` — Study notes and exam preparation references
-- `databricks/` — Databricks data engineering practice questions & answers (Lakeflow Connect, Jobs, Spark Declarative Pipelines, DevOps)
+- [`AI Use Cases/`](AI%20Use%20Cases/README.md) — end-to-end blueprints (credit-block release agent; real-time sensor analytics & hybrid search on Tiger Cloud)
+- [`ai/`](ai/README.md) — AI on Fabric: Data Engineer Digital Twin (Copilot Studio, Teams, MCP), document understanding, Claude with Fabric and Power BI
+- [`process-mining/`](process-mining/README.md) — process mining for AI agent operations on the OCEL 2.0 standard
+- [`sap-to-fabric/`](sap-to-fabric/README.md) — SAP ECC / S/4HANA → OneLake ingestion options, modelling and common pitfalls
+- [`semantic-models/`](semantic-models/README.md) — star schema, DAX measures, Direct Lake trade-offs, RLS patterns
+- [`governance/`](governance/README.md) — domain, workspace and access-control patterns
+- [`performance/`](performance/README.md) — Fabric performance and cost tuning, metadata-driven ingestion
+- [`databricks/`](databricks/README.md) — Databricks data engineering practice questions & answers (Lakeflow Connect, Jobs, Spark Declarative Pipelines, DevOps)
 
 > Content is added as I extract reusable pieces from real work. Everything here is generic — no employer-specific data, schemas, or code.
 
 ## Contact
 
 - **Email:** write2arunrajs@gmail.com
-- **LinkedIn:** _add your LinkedIn URL here_
-- **Location:** Mannheim, DE (open to relocation within DE / to US)
+- **Location:** Mannheim, DE
 
 ---
 
