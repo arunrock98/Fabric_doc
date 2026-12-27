@@ -2,8 +2,6 @@
 
 How **multimodal LLMs** turn confirmations, invoices and delivery notes into **process data** using Microsoft Fabric. Same pattern most people recognise from Celonis-centric write-ups, re-architected on Fabric so the whole chain — ingestion, extraction, matching, writeback, process-mining event emission, and the UX analysts actually use — runs on OneLake + Power BI + Function Apps, with no Celonis dependency.
 
-Reference: internal deck *AI Document Ingestion* (Oct 2026) — business framing, match-status taxonomy, value model, and P2P landscape are kept intact; the platform is replaced end-to-end.
-
 Everything below is generic and employer-neutral.
 
 ---
@@ -363,7 +361,7 @@ This gives you:
 
 ## 13. Value tracking — the model
 
-Same calculation shape as the source deck, implemented as DAX on the match log:
+The value calculation, implemented as DAX on the match log:
 
 **Settings:**
 - `MinSavedPerFullMatch` = 1 min
@@ -390,7 +388,7 @@ EUR Saved :=
     [Minutes Saved] * DIVIDE ( 64000, 220 * 8 * 60 )
 ```
 
-Illustrative display (ties back to the source deck's demo scale: 12 confirmations, 38 line items):
+Illustrative display (demo scale: 12 confirmations, 38 line items):
 
 | | Count | Minutes saved |
 |---|---:|---:|
